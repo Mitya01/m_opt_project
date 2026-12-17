@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false" type="device">
+  <diagram id="exam-schedule" name="Распределение времени">
+    <mxGraphModel dx="820" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="820" pageHeight="980" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Распределение времени по периодам&lt;/b&gt;" style="text;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=26;fontColor=#18334D;fillColor=none;strokeColor=none;strokeWidth=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="780" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="input" value="&lt;b style=&quot;font-size:21px&quot;&gt;Исходные данные и критерий&lt;/b&gt;&lt;br&gt;Сроки, часы, баллы, темпы и вероятности" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=30;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#18334D;fillColor=#FFF5DD;strokeColor=#906824;strokeWidth=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="70" y="66" width="620" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="periods" value="&lt;b style=&quot;font-size:21px&quot;&gt;Разделить дни на три периода&lt;/b&gt;&lt;br&gt;В дни 8–10 все 6 ч в день идут на базы данных" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#18334D;fillColor=#F6F8FB;strokeColor=#526B83;strokeWidth=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="90" y="174" width="580" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="early" value="&lt;b style=&quot;font-size:21px&quot;&gt;Схема Беллмана · дни 1–4&lt;/b&gt;&lt;br&gt;Взять очередное распределение 6 ч по сетке" style="shape=process;fixedSize=1;size=18;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#18334D;fillColor=#EAF4FF;strokeColor=#21659E;strokeWidth=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="90" y="314" width="580" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="middle" value="&lt;b style=&quot;font-size:21px&quot;&gt;Метод ломаных · дни 5–7&lt;/b&gt;&lt;br&gt;Выбрать часы на второй предмет от 0 до 6" style="shape=process;fixedSize=1;size=18;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#18334D;fillColor=#E3F6EF;strokeColor=#157662;strokeWidth=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="90" y="454" width="580" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="compare" value="&lt;b style=&quot;font-size:21px&quot;&gt;Схема Беллмана · сравнение планов&lt;/b&gt;&lt;br&gt;Сохранить лучший балл и оба решения" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#18334D;fillColor=#EAF4FF;strokeColor=#21659E;strokeWidth=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="90" y="594" width="580" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="decision" value="&lt;b style=&quot;font-size:21px&quot;&gt;Остались варианты&lt;/b&gt;&lt;br&gt;на сетке?" style="rhombus;perimeter=rhombusPerimeter;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#18334D;fillColor=#F6F8FB;strokeColor=#526B83;strokeWidth=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="160" y="708" width="440" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="output" value="&lt;b style=&quot;font-size:21px&quot;&gt;Расписание на 10 дней и баллы&lt;/b&gt;&lt;br&gt;Проверка ограничений и пересчёт критерия" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=30;rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#18334D;fillColor=#FFF5DD;strokeColor=#906824;strokeWidth=2;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="70" y="880" width="620" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="link-input-periods" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeWidth=2;strokeColor=#34526B;labelBackgroundColor=#FFFFFF;fontColor=#425D75;fontSize=17;fontFamily=Arial;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="input" target="periods">
+          <mxGeometry x="0" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-periods-early" value="Множитель для баз данных" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeWidth=2;strokeColor=#34526B;labelBackgroundColor=#FFFFFF;fontColor=#425D75;fontSize=17;fontFamily=Arial;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="periods" target="early">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="126" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-early-middle" value="Разрывы до 100 баллов" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeWidth=2;strokeColor=#34526B;labelBackgroundColor=#FFFFFF;fontColor=#425D75;fontSize=17;fontFamily=Arial;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="early" target="middle">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="114" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-middle-compare" value="Часы и итоговый средний балл" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeWidth=2;strokeColor=#34526B;labelBackgroundColor=#FFFFFF;fontColor=#425D75;fontSize=17;fontFamily=Arial;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="middle" target="compare">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="140" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-compare-decision" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeWidth=2;strokeColor=#34526B;labelBackgroundColor=#FFFFFF;fontColor=#425D75;fontSize=17;fontFamily=Arial;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="compare" target="decision">
+          <mxGeometry x="0" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-decision-early" value="Да" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeWidth=2;strokeColor=#34526B;labelBackgroundColor=#FFFFFF;fontColor=#425D75;fontSize=17;fontFamily=Arial;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="decision" target="early">
+          <mxGeometry x="-0.76" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="768" />
+              <mxPoint x="760" y="356" />
+            </Array>
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-decision-output" value="Нет" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeWidth=2;strokeColor=#34526B;labelBackgroundColor=#FFFFFF;fontColor=#425D75;fontSize=17;fontFamily=Arial;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="decision" target="output">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="32" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
