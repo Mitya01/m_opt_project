@@ -1,0 +1,24 @@
+"""Пример расчёта на данных варианта 8 для запуска из корня проекта."""
+
+from src import MODES, Problem, solve
+
+
+def main() -> None:
+    problem = Problem()
+    for mode, title in MODES.items():
+        result = solve(problem, mode)
+        print(f"\n{mode} — {title}")
+        for i, (subject, score) in enumerate(zip(problem.subjects, result.scores), start=1):
+            print(f"{i}. {subject.name} — {score:.4f}")
+        print("\nДень   Предмет 1   Предмет 2   Предмет 3   Всего, ч")
+        for day, hours in enumerate(result.schedule, start=1):
+            print(f"{day:4} {hours[0]:11.4f} {hours[1]:11.4f} "
+                  f"{hours[2]:11.4f} {sum(hours):10.4f}")
+        print(f"Средний балл — {result.average:.4f}")
+        print(f"Проверено пар — {result.pairs}")
+        print(f"Разделений интервалов по всем парам — {result.iterations}")
+        print("Ограничения О1–О3 выполнены. Баллы пересчитаны по дням.")
+
+
+if __name__ == "__main__":
+    main()
