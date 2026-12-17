@@ -1,0 +1,4 @@
+# Только для режима experiment.py --full. Версии проверены на Python 3.12.
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
