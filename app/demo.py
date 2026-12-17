@@ -1,12 +1,21 @@
 """Пример расчёта на данных варианта 8 для запуска из корня проекта."""
 
+from time import perf_counter
+
 from src import MODES, Problem, solve
+from src.journal import append_record, make_record
 
 
 def main() -> None:
     problem = Problem()
     for mode, title in MODES.items():
+        start = perf_counter()
         result = solve(problem, mode)
+        elapsed = perf_counter() - start
+        try:
+            append_record(make_record(problem, result, elapsed))
+        except OSError as error:
+            print(f"Журнал не сохранён. {error}")
         print(f"\n{mode} — {title}")
         for i, (subject, score) in enumerate(zip(problem.subjects, result.scores), start=1):
             print(f"{i}. {subject.name} — {score:.4f}")
