@@ -3,12 +3,13 @@
 from math import isfinite
 
 from .model import Problem, Subject, validate
+from .search import DEFAULT_METHOD, METHODS
 
 
 def defaults() -> dict[str, str]:
     """Значения варианта № 8. Темпы освоения и вероятности показаны в процентах."""
     p = Problem()
-    fields = {"mode": "F", "hours": str(p.hours), "step": str(p.step),
+    fields = {"mode": "F", "method": DEFAULT_METHOD, "hours": str(p.hours), "step": str(p.step),
               "epsilon": str(p.epsilon)}
     for i, s in enumerate(p.subjects):
         fields[f"name{i}"] = s.name
@@ -54,11 +55,14 @@ def parse_form(fields: dict[str, str]) -> Problem:
                              "с суммой 100 %.")
         return tuple(x / 100 for x in values)
 
+    method = fields.get("method", DEFAULT_METHOD)
+    if method not in METHODS:
+        raise ValueError("Выберите метод поиска для второго периода.")
     problem = Problem(
         subjects=tuple(subjects),
         hours=number("hours", "Часов в день"),
         step=number("step", "Шаг сетки"),
-        epsilon=number("epsilon", "Точность"),
+        epsilon=number("epsilon", "Точность") if METHODS[method].uses_epsilon else Problem().epsilon,
         ticket_probs=probabilities("ticket", "Билеты"),
         health_probs=probabilities("health", "Самочувствие"),
     )

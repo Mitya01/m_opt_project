@@ -1,15 +1,18 @@
 """Окно приложения. Работа с виджетами выполняется только в основном потоке."""
 
 import tkinter as tk
+from pathlib import Path
 from queue import Empty, Queue
 from threading import Thread
 from time import perf_counter
-from tkinter import messagebox, ttk
+from tkinter import filedialog, messagebox, ttk
 
 from .bellman import Result, solve
+from .export import export_csv
 from .inputs import defaults, parse_form
 from .journal import LOG_PATH, append_record, make_record
 from .model import MODES, Problem
+from .search import METHODS, WARN_PAIRS, check_workload
 
 NAVY = "#17364b"
 TEAL = "#087568"
@@ -37,6 +40,8 @@ class Planner:
         self.status = tk.StringVar(root, "Введены данные варианта 8. Их можно изменить.")
         self.busy = False
         self.result = None
+        self.problem = None
+        self.elapsed = 0.0
 
         header = tk.Frame(root, bg=NAVY)
         header.pack(fill="x")
@@ -86,6 +91,7 @@ class Planner:
         widget = ttk.Entry(parent, textvariable=self.variables[key], width=width)
         widget.grid(row=row, column=column, sticky="ew", padx=4, pady=3)
         self.controls.append(widget)
+        return widget
 
     def build_form(self):
         # Панель действий остаётся доступной при изменении размера окна.
@@ -109,17 +115,19 @@ class Planner:
                 self.entry(subjects, f"{key}{i}", i+1, j, 28 if j == 0 else 13)
 
         settings = ttk.Frame(self.form)
-        settings.pack(fill="x", pady=(10, 0))
+        settings.pack(fill="x", pady=(6, 0))
         for i, (key, title) in enumerate((("hours", "Часов в день"),
                                           ("step", "Шаг сетки, ч"),
                                           ("epsilon", "Точность, балл"))):
             settings.columnconfigure(i, weight=1, uniform="settings")
             ttk.Label(settings, text=title, style="Title.TLabel").grid(
                 row=0, column=i, sticky="w", padx=4)
-            self.entry(settings, key, 1, i)
+            widget = self.entry(settings, key, 1, i)
+            if key == "epsilon":
+                self.epsilon_entry = widget
 
         scenarios = ttk.Frame(self.form)
-        scenarios.pack(fill="x", pady=(12, 6))
+        scenarios.pack(fill="x", pady=(6, 4))
         for col, (key, title, labels) in enumerate((
             ("ticket", "Вероятности билетов, %", ("Лёгкий", "Обычный", "Сложный")),
             ("health", "Вероятности самочувствия, %", ("Плохое", "Нормальное", "Хорошее")),
@@ -135,15 +143,19 @@ class Planner:
                 self.entry(panel, f"{key}{j}", 2, j, 8)
         ttk.Label(self.form, text="В каждой группе сумма вероятностей должна равняться 100 %.",
                   foreground=MUTED).pack(anchor="w", padx=4)
-        ttk.Separator(self.form).pack(fill="x", pady=12)
-        modes = ttk.Frame(self.form)
-        modes.pack(fill="x")
-        ttk.Label(modes, text="Критерий", style="Title.TLabel").pack(side="left", padx=4)
-        for code, title in MODES.items():
-            radio = ttk.Radiobutton(modes, variable=self.variables["mode"],
-                                    value=code, text=title)
-            radio.pack(side="left", padx=14)
-            self.controls.append(radio)
+        ttk.Separator(self.form).pack(fill="x", pady=6)
+        choices = ttk.Frame(self.form)
+        choices.pack(fill="x")
+        titles = {key: option.title for key, option in METHODS.items()}
+        for row, (field, label, options) in enumerate((
+                ("mode", "Критерий", MODES), ("method", "Поиск во 2-м периоде", titles))):
+            ttk.Label(choices, text=label, style="Title.TLabel").grid(
+                row=row, column=0, sticky="w", padx=4, pady=2)
+            for col, (code, title) in enumerate(options.items(), start=1):
+                radio = ttk.Radiobutton(choices, variable=self.variables[field],
+                                        value=code, text=title)
+                radio.grid(row=row, column=col, sticky="w", padx=12)
+                self.controls.append(radio)
 
     def build_output(self):
         self.summary = ttk.Label(self.output, font=("Arial", 15, "bold"), foreground=TEAL)
@@ -162,8 +174,18 @@ class Planner:
             score.grid(row=i, column=2)
             self.rows.append((name, bar, score))
 
-        ttk.Label(self.output, text="Занятия по дням, ч", style="Title.TLabel").pack(
-            anchor="w", pady=(0, 6))
+        self.caption = ttk.Label(self.output, style="Title.TLabel")
+        self.caption.pack(anchor="w", pady=(0, 6))
+        footer = ttk.Frame(self.output)
+        footer.pack(side="bottom", fill="x", pady=(10, 0))
+        ttk.Label(footer, text="Дни экзаменов выделены цветом.",
+                  foreground=MUTED).pack(side="left")
+        self.export_button = ttk.Button(footer, text="Экспорт в CSV", style="Primary.TButton",
+                                        command=self.export, state="disabled")
+        self.export_button.pack(side="right", padx=(8, 0))
+        ttk.Button(footer, text="Изменить параметры",
+                   command=lambda: self.tabs.select(self.form)).pack(side="right")
+
         table = ttk.Frame(self.output)
         table.pack(fill="both", expand=True)
         columns = ("day", "first", "second", "third", "total")
@@ -177,12 +199,6 @@ class Planner:
         self.table.pack(fill="both", expand=True)
         self.table.tag_configure("even", background="#edf4f8")
         self.table.tag_configure("exam", background="#d5efe7")
-        footer = ttk.Frame(self.output)
-        footer.pack(fill="x", pady=(10, 0))
-        ttk.Label(footer, text="Дни экзаменов отмечены цветом.  0,50 ч = 30 мин.",
-                  foreground=MUTED).pack(side="left")
-        ttk.Button(footer, text="Изменить параметры",
-                   command=lambda: self.tabs.select(self.form)).pack(side="right")
 
     def build_history(self):
         ttk.Label(self.history, text="История расчётов", style="Title.TLabel").pack(anchor="w")
@@ -210,8 +226,16 @@ class Planner:
         self.log.see("end")
         self.log.configure(state="disabled")
 
+    def update_tolerance(self):
+        method = METHODS.get(self.variables["method"].get())
+        enabled = method and method.uses_epsilon and not self.busy
+        self.epsilon_entry.state(["!disabled" if enabled else "disabled"])
+
     def on_edit(self, *_):
+        self.update_tolerance()
         self.result = None
+        self.problem = None
+        self.export_button.state(["disabled"])
         self.tabs.tab(self.output, state="disabled")
         self.status.set("Параметры изменены. Нажмите «Рассчитать».")
 
@@ -224,6 +248,8 @@ class Planner:
         self.busy = busy
         for control in self.controls:
             control.state(["disabled" if busy else "!disabled"])
+        self.update_tolerance()
+        self.export_button.state(["disabled" if busy or self.result is None else "!disabled"])
         self.run_button.configure(text="Идёт расчёт…" if busy else "Рассчитать")
 
     def calculate(self):
@@ -231,20 +257,27 @@ class Planner:
             return
         fields = {key: var.get() for key, var in self.variables.items()}
         mode = fields["mode"]
+        method = fields["method"]
         try:
             problem = parse_form(fields)
+            pairs = check_workload(problem, method)
         except ValueError as error:
             self.report_error(f"Ошибка ввода. {error}", mode)
             return
+        if pairs > WARN_PAIRS and not messagebox.askyesno(
+                "Большой объём вычислений", f"Нужно проверить {pairs} пар. "
+                "Расчёт может занять много времени. Продолжить?", parent=self.root):
+            self.status.set("Расчёт отменён. Для сокращения числа пар увеличьте шаг сетки.")
+            return
         self.set_busy(True)
         self.status.set("Выполняется поиск лучшего расписания…")
-        Thread(target=self.worker, args=(problem, mode), daemon=True).start()
+        Thread(target=self.worker, args=(problem, mode, method), daemon=True).start()
         self.root.after(50, self.finish)
 
-    def worker(self, problem: Problem, mode: str):
+    def worker(self, problem: Problem, mode: str, method: str):
         start = perf_counter()
         try:
-            answer = solve(problem, mode)
+            answer = solve(problem, mode, method)
         except Exception as error:
             # Передаём ошибку в поток окна, чтобы вернуть доступ к форме.
             answer = error
@@ -261,10 +294,32 @@ class Planner:
             self.report_error(f"Ошибка расчёта. {answer}", mode)
             return
         self.result = answer
+        self.problem = problem
+        self.elapsed = elapsed
+        self.export_button.state(["!disabled"])
         self.show_result(problem, answer)
-        self.status.set(f"Проверено пар — {answer.pairs}. Разделений — {answer.iterations}. "
+        self.status.set(f"Проверено пар — {answer.pairs}. "
+                        f"{METHODS[answer.method].counter} — {answer.iterations}. "
                         f"Время — {number(elapsed, 3)} с. Ограничения О1–О3 выполнены.")
         self.save_log(make_record(problem, answer, elapsed))
+
+    def export(self):
+        if self.busy or self.result is None or self.problem is None:
+            return
+        filename = filedialog.asksaveasfilename(
+            parent=self.root, title="Сохранить расписание", defaultextension=".csv",
+            filetypes=[("Таблица CSV", "*.csv")],
+            initialfile=f"plan_{self.result.mode}_{self.result.method}.csv")
+        if not filename:
+            return
+        try:
+            export_csv(Path(filename), self.problem, self.result, self.elapsed)
+        except (OSError, UnicodeError) as error:
+            messagebox.showerror("Не удалось сохранить CSV",
+                                 f"Проверьте доступ к файлу или выберите другую папку. {error}",
+                                 parent=self.root)
+            return
+        self.status.set(f"Расписание сохранено в {filename}")
 
     def save_log(self, text):
         try:
@@ -275,10 +330,12 @@ class Planner:
     def report_error(self, text, mode):
         self.on_edit()
         self.status.set("Расчёт не выполнен. Проверьте параметры.")
-        self.save_log(f"Режим {mode}. {text}")
+        method = self.variables["method"].get()
+        self.save_log(f"Режим {mode}. Метод {method}. {text}")
         messagebox.showerror("Расчёт не выполнен", text, parent=self.root)
 
     def show_result(self, problem: Problem, result: Result):
+        self.caption.configure(text=f"Занятия по дням, ч   ·   Беллман + {METHODS[result.method].title}")
         self.summary.configure(text=f"{MODES[result.mode]} за три экзамена  "
                                     f"{number(result.average, 4)} / 100")
         for i, (name, bar, score) in enumerate(self.rows):

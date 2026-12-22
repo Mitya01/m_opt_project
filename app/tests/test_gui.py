@@ -48,3 +48,29 @@ class WindowTest(unittest.TestCase):
             window.tabs.select(window.form)
             window.variables["hours"].set("4")
             self.assertEqual(str(window.tabs.tab(window.output, "state")), "disabled")
+            self.assertTrue(window.export_button.instate(["disabled"]))
+            window.reset()
+            window.variables["method"].set("grid")
+            self.assertTrue(window.epsilon_entry.instate(["disabled"]))
+            window.variables["step"].set("0.05")
+            with patch("app.src.gui.messagebox.askyesno", return_value=False) as warning:
+                window.run_button.invoke()
+                warning.assert_called_once()
+            self.assertFalse(window.busy)
+            window.variables["step"].set("0.25")
+            window.run_button.invoke()
+            deadline = monotonic() + 15
+            while window.busy and monotonic() < deadline:
+                root.update()
+                sleep(0.01)
+            self.assertAlmostEqual(window.result.average, 89.3368, places=4)
+            path = Path(folder) / "plan.csv"
+            with patch("app.src.gui.filedialog.asksaveasfilename", side_effect=["", str(path)]):
+                window.export_button.invoke()
+                self.assertFalse(path.exists())
+                window.export_button.invoke()
+                self.assertIn("Равномерный перебор", path.read_text(encoding="utf-8-sig"))
+            window.tabs.select(window.form)
+            window.variables["method"].set("broken_lines")
+            self.assertTrue(window.epsilon_entry.instate(["!disabled"]))
+            self.assertTrue(window.export_button.instate(["disabled"]))

@@ -4,7 +4,8 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from math import log1p
 
-from .broken_lines import Maximum, maximize
+from .broken_lines import Maximum
+from .search import DEFAULT_METHOD, MAX_SPLITS, METHODS, check_workload
 from .model import (TOLERANCE, Day, Problem, Schedule, evaluate, initial_gaps,
                     multiplier, validate)
 
@@ -17,6 +18,7 @@ class Result:
     pairs: int
     iterations: int
     grid_upper_bound: float
+    method: str = DEFAULT_METHOD
 
     @property
     def average(self) -> float:
@@ -45,7 +47,7 @@ def bellman_step(problem: Problem, mode: str, daily: Day) -> tuple[float, ...]:
 
 
 def best_continuation(problem: Problem, mode: str,
-                      gaps: tuple[float, ...]) -> Maximum:
+                      gaps: tuple[float, ...], method: str = DEFAULT_METHOD) -> Maximum:
     """Схема 2. Значение V2 и часы на второй предмет во втором периоде."""
     _, middle_days, last_days = problem.periods
     hours = problem.hours
@@ -65,12 +67,13 @@ def best_continuation(problem: Problem, mode: str,
     c2 = -1.25 * log1p(-problem.subjects[1].rate)
     c3 = -1.25 * log1p(-problem.subjects[2].rate)
     lipschitz = middle_days / 3 * max(second_gap * c2, third_gap * c3)
-    return maximize(final_score, 0.0, hours, lipschitz, problem.epsilon)
+    return METHODS[method].search(final_score, problem, lipschitz)
 
 
-def solve(problem: Problem, mode: str = "F") -> Result:
+def solve(problem: Problem, mode: str = "F", method: str = DEFAULT_METHOD) -> Result:
     """V1. Сравнить лучшие продолжения и восстановить расписание по дням."""
     validate(problem, mode)
+    check_workload(problem, method)
     best_score = float("-inf")
     best_daily = None
     best_z = 0.0
@@ -79,8 +82,11 @@ def solve(problem: Problem, mode: str = "F") -> Result:
 
     for pairs, daily in enumerate(first_period_options(problem), start=1):
         gaps = bellman_step(problem, mode, daily)
-        continuation = best_continuation(problem, mode, gaps)
+        continuation = best_continuation(problem, mode, gaps, method)
         iterations += continuation.iterations
+        if method == "broken_lines" and iterations > MAX_SPLITS:
+            raise ArithmeticError("Превышен общий лимит разделений. Увеличьте шаг сетки "
+                                  "или допустимую погрешность.")
         grid_upper_bound = max(grid_upper_bound, continuation.upper_bound)
         # При равенстве баллов оставляем первую пару в порядке обхода.
         if continuation.value > best_score:
@@ -101,4 +107,4 @@ def solve(problem: Problem, mode: str = "F") -> Result:
     scores = evaluate(problem, schedule, mode)
     if abs(sum(scores) / 3 - best_score) > TOLERANCE:
         raise ArithmeticError("Оценка по дням не совпала с оценкой по периодам.")
-    return Result(mode, schedule, scores, pairs, iterations, grid_upper_bound)
+    return Result(mode, schedule, scores, pairs, iterations, grid_upper_bound, method)

@@ -11,7 +11,7 @@ class Maximum:
     point: float
     value: float
     upper_bound: float
-    iterations: int  # Количество разделений интервала.
+    iterations: int  # Разделения интервалов или число узлов, в зависимости от метода.
 
 
 def maximize(function: Callable[[float], float], left: float, right: float,
@@ -53,6 +53,9 @@ def maximize(function: Callable[[float], float], left: float, right: float,
         if upper - best <= epsilon:
             return Maximum(best_x, best, upper, iterations)
 
+        if iterations >= 50_000:
+            raise ArithmeticError("Достигнут предел 50 000 разделений для одной пары. "
+                                  "Увеличьте допустимую погрешность.")
         # Пересечение двух прямых с наклонами +L и −L.
         w = (a + b + (fb - fa) / lipschitz) / 2
         if not a < w < b:
