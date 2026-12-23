@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net" type="device" compressed="false">
+  <diagram id="06_context" name="Контекст системы">
+    <mxGraphModel dx="1200" dy="970" pageWidth="1200" pageHeight="970" page="1" pageScale="1" grid="1" gridSize="5" fold="0" guides="1" connect="1" arrows="1" math="0" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="&lt;font style=&quot;font-size: 34px&quot; color=&quot;#FFFFFF&quot;&gt;&lt;b&gt;Контекст системы&lt;/b&gt;&lt;/font&gt;" style="rounded=0;strokeColor=none;fillColor=#15374E;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="32" y="15" width="1136" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="level" parent="1" vertex="1" value="&lt;font style=&quot;font-size: 24px&quot; color=&quot;#D6F7F4&quot;&gt;&lt;b&gt;C4   /   01&lt;/b&gt;&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#25546D;strokeColor=none;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="51" y="31" width="176" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="student" parent="1" vertex="1" value="&lt;font style=&quot;font-size: 19px&quot; color=&quot;#B8D8F4&quot;&gt;&lt;b&gt;ПОЛЬЗОВАТЕЛЬ&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 28px&quot; color=&quot;#FFFFFF&quot;&gt;&lt;b&gt;Студент&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 22px&quot; color=&quot;#F0F6FE&quot;&gt;Планирует подготовку к трём экзаменам&lt;br&gt;и выбирает подходящее расписание.&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=24;strokeWidth=2.5;strokeColor=#243F58;fillColor=#243F58;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="50" y="148" width="508" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher" parent="1" vertex="1" value="&lt;font style=&quot;font-size: 19px&quot; color=&quot;#B8D8F4&quot;&gt;&lt;b&gt;ПОЛЬЗОВАТЕЛЬ&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 28px&quot; color=&quot;#FFFFFF&quot;&gt;&lt;b&gt;Преподаватель&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 22px&quot; color=&quot;#F0F6FE&quot;&gt;Повторяет учебный пример и сверяет&lt;br&gt;результаты двух методов.&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=24;strokeWidth=2.5;strokeColor=#243F58;fillColor=#243F58;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="642" y="148" width="508" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="planner" parent="1" vertex="1" value="&lt;font style=&quot;font-size: 19px&quot; color=&quot;#A7ECE1&quot;&gt;&lt;b&gt;ПРОГРАММНАЯ СИСТЕМА&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 32px&quot; color=&quot;#FFFFFF&quot;&gt;&lt;b&gt;План подготовки к экзаменам&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 24px&quot; color=&quot;#F3FFFF&quot;&gt;Распределяет доступные часы по дням, проверяет сроки&lt;br&gt;и показывает прогнозы баллов и историю расчётов.&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=24;strokeWidth=2.5;strokeColor=#095B70;fillColor=#095B70;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="156" y="442" width="888" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="editor" parent="1" vertex="1" value="&lt;font style=&quot;font-size: 19px&quot; color=&quot;#546C7E&quot;&gt;&lt;b&gt;ВНЕШНЯЯ СИСТЕМА  ·  ПО ВЫБОРУ&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 28px&quot; color=&quot;#2D4457&quot;&gt;&lt;b&gt;Редактор электронных таблиц&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 22px&quot; color=&quot;#3B5164&quot;&gt;Показывает отчёт, который пользователь открывает вручную.&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=24;strokeWidth=2.5;strokeColor=#7A8F9F;fillColor=#F0F3F6;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="220" y="768" width="760" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="student-to-planner" source="student" target="planner" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeWidth=2.7;strokeColor=#41627B;endArrow=block;endSize=8;endFill=1;startArrow=none;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.166667;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="student-to-planner-caption" value="&lt;font style=&quot;font-size: 22px&quot; color=&quot;#15374E&quot;&gt;&lt;b&gt;Задаёт условия и получает план&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 20px&quot; color=&quot;#485F70&quot;&gt;Через окно приложения&lt;/font&gt;" parent="student-to-planner" vertex="1" connectable="0" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;spacing=0;resizable=0;labelBackgroundColor=#FFFFFF;fillColor=none;strokeColor=none;">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="teacher-to-planner" source="teacher" target="planner" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeWidth=2.7;strokeColor=#41627B;endArrow=block;endSize=8;endFill=1;startArrow=none;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.833333;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher-to-planner-caption" value="&lt;font style=&quot;font-size: 22px&quot; color=&quot;#15374E&quot;&gt;&lt;b&gt;Проверяет расчёт и журнал&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 20px&quot; color=&quot;#485F70&quot;&gt;Через окно приложения&lt;/font&gt;" parent="teacher-to-planner" vertex="1" connectable="0" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;spacing=0;resizable=0;labelBackgroundColor=#FFFFFF;fillColor=none;strokeColor=none;">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="planner-to-editor" source="planner" target="editor" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeWidth=2.7;strokeColor=#41627B;endArrow=block;endSize=8;endFill=1;startArrow=none;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="planner-to-editor-caption" value="&lt;font style=&quot;font-size: 22px&quot; color=&quot;#15374E&quot;&gt;&lt;b&gt;Предоставляет расписание и оценки&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 20px&quot; color=&quot;#485F70&quot;&gt;Обмен через файл CSV&lt;/font&gt;" parent="planner-to-editor" vertex="1" connectable="0" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;spacing=0;resizable=0;labelBackgroundColor=#FFFFFF;fillColor=none;strokeColor=none;">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
