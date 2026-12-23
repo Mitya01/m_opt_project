@@ -1,0 +1,204 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net" type="device" compressed="false">
+  <diagram id="07_classes" name="Данные и методы поиска">
+    <mxGraphModel dx="1510" dy="1460" pageWidth="1510" pageHeight="1460" page="1" pageScale="1" grid="1" gridSize="5" fold="0" guides="1" connect="1" arrows="1" math="0" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="&lt;font style=&quot;font-size: 34px&quot; color=&quot;#FFFFFF&quot;&gt;&lt;b&gt;Данные и методы поиска&lt;/b&gt;&lt;/font&gt;" style="rounded=0;strokeColor=none;fillColor=#15374E;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="32" y="15" width="1446" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="level" parent="1" vertex="1" value="&lt;font style=&quot;font-size: 24px&quot; color=&quot;#D6F7F4&quot;&gt;&lt;b&gt;UML  /  01&lt;/b&gt;&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=16;fillColor=#25546D;strokeColor=none;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="51" y="31" width="176" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="Problem" parent="1" vertex="1" value="" style="container=1;collapsible=0;recursiveResize=0;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#15557C;fillColor=#FFFFFF;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="526" y="148" width="458" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="Problem-title" parent="Problem" vertex="1" value="&lt;font style=&quot;font-size: 25px&quot; color=&quot;#15557C&quot;&gt;&lt;b&gt;Problem&lt;/b&gt;&lt;/font&gt;" style="rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#15557C;fillColor=#E8F3FA;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="0" y="0" width="458" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Problem-fields" parent="Problem" vertex="1" value="&lt;font style=&quot;font-size: 22px&quot; color=&quot;#15374E&quot;&gt;+ subjects : Subject [3]&lt;br&gt;+ hours : float&lt;br&gt;+ step : float&lt;br&gt;+ epsilon : float&lt;br&gt;+ ticket_probs : float [3]&lt;br&gt;+ health_probs : float [3]&lt;br&gt;+ /periods : int [3]&lt;/font&gt;" style="text;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=none;fillColor=none;strokeWidth=0;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="16" y="56" width="428" height="244" as="geometry" />
+        </mxCell>
+        <mxCell id="Subject" parent="1" vertex="1" value="" style="container=1;collapsible=0;recursiveResize=0;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#15557C;fillColor=#FFFFFF;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="48" y="188" width="348" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="Subject-title" parent="Subject" vertex="1" value="&lt;font style=&quot;font-size: 25px&quot; color=&quot;#15557C&quot;&gt;&lt;b&gt;Subject&lt;/b&gt;&lt;/font&gt;" style="rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#15557C;fillColor=#E8F3FA;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="0" y="0" width="348" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Subject-fields" parent="Subject" vertex="1" value="&lt;font style=&quot;font-size: 22px&quot; color=&quot;#15374E&quot;&gt;+ name : str&lt;br&gt;+ exam_day : int&lt;br&gt;+ initial_score : float&lt;br&gt;+ rate : float&lt;/font&gt;" style="text;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=none;fillColor=none;strokeWidth=0;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="16" y="56" width="318" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="Planner" parent="1" vertex="1" value="" style="container=1;collapsible=0;recursiveResize=0;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#096E68;fillColor=#FFFFFF;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="1114" y="156" width="348" height="284" as="geometry" />
+        </mxCell>
+        <mxCell id="Planner-title" parent="Planner" vertex="1" value="&lt;font style=&quot;font-size: 25px&quot; color=&quot;#096E68&quot;&gt;&lt;b&gt;Planner&lt;/b&gt;&lt;/font&gt;" style="rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#096E68;fillColor=#E1F4EE;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="0" y="0" width="348" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Planner-bar" parent="Planner" vertex="1" value="" style="line;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#096E68;fillColor=none;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="0" y="181" width="348" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Planner-ops" parent="Planner" vertex="1" value="&lt;font style=&quot;font-size: 22px&quot; color=&quot;#15374E&quot;&gt;+ calculate()&lt;br&gt;+ finish()&lt;br&gt;+ export()&lt;/font&gt;" style="text;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=none;fillColor=none;strokeWidth=0;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="16" y="181" width="318" height="103" as="geometry" />
+        </mxCell>
+        <mxCell id="Planner-fields" parent="Planner" vertex="1" value="&lt;font style=&quot;font-size: 22px&quot; color=&quot;#15374E&quot;&gt;+ busy : bool&lt;br&gt;+ elapsed : float&lt;/font&gt;" style="text;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=none;fillColor=none;strokeWidth=0;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="16" y="56" width="318" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="subjects" source="Problem" target="Subject" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeWidth=2.4;strokeColor=#41627B;endArrow=open;endSize=11;endFill=1;startArrow=diamond;startFill=0;startSize=11;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="subjects-label" value="&lt;font style=&quot;font-size: 21px&quot; color=&quot;#41627B&quot;&gt;3&lt;/font&gt;" parent="subjects" vertex="1" connectable="0" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;spacing=0;resizable=0;labelBackgroundColor=#FFFFFF;fillColor=none;strokeColor=none;">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="-44" y="-23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="task" source="Planner" target="Problem" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeWidth=2.4;strokeColor=#41627B;endArrow=open;endSize=11;endFill=1;startArrow=none;startFill=0;startSize=11;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="task-label" value="&lt;font style=&quot;font-size: 21px&quot; color=&quot;#41627B&quot;&gt;0..1&lt;/font&gt;" parent="task" vertex="1" connectable="0" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;spacing=0;resizable=0;labelBackgroundColor=#FFFFFF;fillColor=none;strokeColor=none;">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="-33" y="-23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Method" parent="1" vertex="1" value="" style="container=1;collapsible=0;recursiveResize=0;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#61438A;fillColor=#FFFFFF;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="48" y="565" width="348" height="216" as="geometry" />
+        </mxCell>
+        <mxCell id="Method-title" parent="Method" vertex="1" value="&lt;font style=&quot;font-size: 25px&quot; color=&quot;#61438A&quot;&gt;&lt;b&gt;Method&lt;/b&gt;&lt;/font&gt;" style="rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#61438A;fillColor=#F3EFFB;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="0" y="0" width="348" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Method-fields" parent="Method" vertex="1" value="&lt;font style=&quot;font-size: 22px&quot; color=&quot;#15374E&quot;&gt;+ title : str&lt;br&gt;+ counter : str&lt;br&gt;+ search : Search&lt;br&gt;+ uses_epsilon : bool&lt;/font&gt;" style="text;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=none;fillColor=none;strokeWidth=0;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="16" y="56" width="318" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="bellman" parent="1" vertex="1" value="" style="container=1;collapsible=0;recursiveResize=0;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#096E68;fillColor=#FFFFFF;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="526" y="553" width="458" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="bellman-title" parent="bellman" vertex="1" value="&lt;font style=&quot;font-size: 23px&quot; color=&quot;#096E68&quot;&gt;&lt;b&gt;«module»&lt;br&gt;bellman.py&lt;/b&gt;&lt;/font&gt;" style="rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#096E68;fillColor=#E1F4EE;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="0" y="0" width="458" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="bellman-fields" parent="bellman" vertex="1" value="&lt;font style=&quot;font-size: 21px&quot; color=&quot;#15374E&quot;&gt;+ solve(problem, mode, method) : Result&lt;br&gt;+ bellman_step(…)&lt;br&gt;+ best_continuation(…) : Maximum&lt;/font&gt;" style="text;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=none;fillColor=none;strokeWidth=0;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="16" y="80" width="428" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="Result" parent="1" vertex="1" value="" style="container=1;collapsible=0;recursiveResize=0;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#15557C;fillColor=#FFFFFF;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="1114" y="523" width="348" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="Result-title" parent="Result" vertex="1" value="&lt;font style=&quot;font-size: 25px&quot; color=&quot;#15557C&quot;&gt;&lt;b&gt;Result&lt;/b&gt;&lt;/font&gt;" style="rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#15557C;fillColor=#E8F3FA;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="0" y="0" width="348" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Result-fields" parent="Result" vertex="1" value="&lt;font style=&quot;font-size: 21px&quot; color=&quot;#15374E&quot;&gt;+ mode : str&lt;br&gt;+ schedule : Schedule&lt;br&gt;+ scores : float [3]&lt;br&gt;+ pairs : int&lt;br&gt;+ iterations : int&lt;br&gt;+ grid_upper_bound : float&lt;br&gt;+ method : str&lt;br&gt;+ /average : float&lt;/font&gt;" style="text;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=none;fillColor=none;strokeWidth=0;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="16" y="56" width="318" height="244" as="geometry" />
+        </mxCell>
+        <mxCell id="invoke" source="Planner" target="bellman" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeWidth=2.4;strokeColor=#41627B;endArrow=open;endSize=11;endFill=1;startArrow=none;startFill=0;startSize=11;exitX=0.16;exitY=1;exitPerimeter=0;entryX=0.8;entryY=0;entryPerimeter=0;dashed=1;dashPattern=5 3;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1169.68" y="477" />
+              <mxPoint x="892.4" y="477" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="invoke-label" value="&lt;font style=&quot;font-size: 20px&quot; color=&quot;#41627B&quot;&gt;вызывает solve()&lt;/font&gt;" parent="invoke" vertex="1" connectable="0" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;spacing=0;resizable=0;labelBackgroundColor=#FFFFFF;fillColor=none;strokeColor=none;">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="23.46" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="held" source="Planner" target="Result" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeWidth=2.4;strokeColor=#41627B;endArrow=open;endSize=11;endFill=1;startArrow=none;startFill=0;startSize=11;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="held-label" value="&lt;font style=&quot;font-size: 21px&quot; color=&quot;#41627B&quot;&gt;0..1&lt;/font&gt;" parent="held" vertex="1" connectable="0" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;spacing=0;resizable=0;labelBackgroundColor=#FFFFFF;fillColor=none;strokeColor=none;">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="32" y="15.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="solves" source="bellman" target="Problem" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeWidth=2.4;strokeColor=#41627B;endArrow=open;endSize=11;endFill=1;startArrow=none;startFill=0;startSize=11;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;dashed=1;dashPattern=5 3;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="solves-label" value="&lt;font style=&quot;font-size: 21px&quot; color=&quot;#41627B&quot;&gt;принимает&lt;/font&gt;" parent="solves" vertex="1" connectable="0" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;spacing=0;resizable=0;labelBackgroundColor=#FFFFFF;fillColor=none;strokeColor=none;">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-1.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="select" source="bellman" target="Method" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeWidth=2.4;strokeColor=#41627B;endArrow=open;endSize=11;endFill=1;startArrow=none;startFill=0;startSize=11;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;dashed=1;dashPattern=5 3;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="select-label" value="&lt;font style=&quot;font-size: 19px&quot; color=&quot;#41627B&quot;&gt;выбирает&lt;/font&gt;" parent="select" vertex="1" connectable="0" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;spacing=0;resizable=0;labelBackgroundColor=#FFFFFF;fillColor=none;strokeColor=none;">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="create" source="bellman" target="Result" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeWidth=2.4;strokeColor=#41627B;endArrow=open;endSize=11;endFill=1;startArrow=none;startFill=0;startSize=11;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;dashed=1;dashPattern=5 3;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="create-label" value="&lt;font style=&quot;font-size: 19px&quot; color=&quot;#41627B&quot;&gt;«create»&lt;/font&gt;" parent="create" vertex="1" connectable="0" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;spacing=0;resizable=0;labelBackgroundColor=#FFFFFF;fillColor=none;strokeColor=none;">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Search" parent="1" vertex="1" value="" style="container=1;collapsible=0;recursiveResize=0;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#61438A;fillColor=#FFFFFF;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="480" y="935" width="550" height="182" as="geometry" />
+        </mxCell>
+        <mxCell id="Search-title" parent="Search" vertex="1" value="&lt;font style=&quot;font-size: 23px&quot; color=&quot;#61438A&quot;&gt;&lt;b&gt;«interface»&lt;br&gt;Search&lt;/b&gt;&lt;/font&gt;" style="rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#61438A;fillColor=#F3EFFB;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="0" y="0" width="550" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="Search-fields" parent="Search" vertex="1" value="&lt;font style=&quot;font-size: 21px&quot; color=&quot;#15374E&quot;&gt;+ __call__(function : Objective, problem : Problem,&lt;br&gt;   lipschitz : float) : Maximum&lt;/font&gt;" style="text;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=none;fillColor=none;strokeWidth=0;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="16" y="80" width="520" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="Maximum" parent="1" vertex="1" value="" style="container=1;collapsible=0;recursiveResize=0;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#15557C;fillColor=#FFFFFF;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="1114" y="918" width="348" height="216" as="geometry" />
+        </mxCell>
+        <mxCell id="Maximum-title" parent="Maximum" vertex="1" value="&lt;font style=&quot;font-size: 25px&quot; color=&quot;#15557C&quot;&gt;&lt;b&gt;Maximum&lt;/b&gt;&lt;/font&gt;" style="rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#15557C;fillColor=#E8F3FA;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="0" y="0" width="348" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="Maximum-fields" parent="Maximum" vertex="1" value="&lt;font style=&quot;font-size: 22px&quot; color=&quot;#15374E&quot;&gt;+ point : float&lt;br&gt;+ value : float&lt;br&gt;+ upper_bound : float&lt;br&gt;+ iterations : int&lt;/font&gt;" style="text;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=none;fillColor=none;strokeWidth=0;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="16" y="56" width="318" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="contract" source="Method" target="Search" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeWidth=2.4;strokeColor=#41627B;endArrow=open;endSize=11;endFill=1;startArrow=none;startFill=0;startSize=11;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="222" y="1026" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="contract-label" value="&lt;font style=&quot;font-size: 21px&quot; color=&quot;#41627B&quot;&gt;search&lt;/font&gt;" parent="contract" vertex="1" connectable="0" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;spacing=0;resizable=0;labelBackgroundColor=#FFFFFF;fillColor=none;strokeColor=none;">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="106.5" y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="use" source="bellman" target="Search" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeWidth=2.4;strokeColor=#41627B;endArrow=open;endSize=11;endFill=1;startArrow=none;startFill=0;startSize=11;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;dashed=1;dashPattern=5 3;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="use-label" value="&lt;font style=&quot;font-size: 21px&quot; color=&quot;#41627B&quot;&gt;вызывает&lt;/font&gt;" parent="use" vertex="1" connectable="0" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;spacing=0;resizable=0;labelBackgroundColor=#FFFFFF;fillColor=none;strokeColor=none;">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="max" source="Search" target="Maximum" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeWidth=2.4;strokeColor=#41627B;endArrow=open;endSize=11;endFill=1;startArrow=none;startFill=0;startSize=11;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;dashed=1;dashPattern=5 3;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="broken" parent="1" vertex="1" value="&lt;font style=&quot;font-size: 24px&quot; color=&quot;#61438A&quot;&gt;&lt;b&gt;«function»  broken_lines&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 22px&quot; color=&quot;#15374E&quot;&gt;Вызов maximize из broken_lines.py&lt;/font&gt;" style="rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#61438A;fillColor=#F3EFFB;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="189" y="1240" width="522" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="grid" parent="1" vertex="1" value="&lt;font style=&quot;font-size: 24px&quot; color=&quot;#61438A&quot;&gt;&lt;b&gt;«function»  uniform_grid&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 22px&quot; color=&quot;#15374E&quot;&gt;Перебор на равномерной сетке&lt;/font&gt;" style="rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=#61438A;fillColor=#F3EFFB;strokeWidth=2;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="799" y="1240" width="522" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="bl" source="broken" target="Search" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeWidth=2.4;strokeColor=#41627B;endArrow=block;endSize=11;endFill=0;startArrow=none;startFill=0;startSize=11;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.25;entryY=1;entryPerimeter=0;dashed=1;dashPattern=5 3;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="1176" />
+              <mxPoint x="617.5" y="1176" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ug" source="grid" target="Search" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeWidth=2.4;strokeColor=#41627B;endArrow=block;endSize=11;endFill=0;startArrow=none;startFill=0;startSize=11;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.75;entryY=1;entryPerimeter=0;dashed=1;dashPattern=5 3;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1060" y="1176" />
+              <mxPoint x="892.5" y="1176" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="key" parent="1" vertex="1" value="&lt;font style=&quot;font-size: 21px&quot; color=&quot;#485F70&quot;&gt;/ — вычисляемое свойство      •      0..1 — объект может отсутствовать      •      Пустой треугольник — реализация интерфейса&lt;/font&gt;" style="text;rounded=0;absoluteArcSize=1;arcSize=0;strokeColor=none;fillColor=none;strokeWidth=0;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=20;fontFamily=Arial;spacing=0;">
+          <mxGeometry x="30" y="1379" width="1450" height="55" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
