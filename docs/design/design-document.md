@@ -570,14 +570,14 @@
 
 **Методы и обозначения**
 
-5. Bellman R. [On the Theory of Dynamic Programming](https://pubmed.ncbi.nlm.nih.gov/16589166/). Proceedings of the National Academy of Sciences, 1952, том 38, № 8, с. 716–719. Основа разбиения решения на этапы.
-6. Пиявский С. А. [Один алгоритм отыскания абсолютного экстремума функций](https://www.mathnet.ru/rus/zvmmf6654). Журнал вычислительной математики и математической физики, 1972, том 12, № 4, с. 888–896. Основа метода ломаных.
-7. [ГОСТ 19.701-90](https://protect.gost.ru/gost/details/0c85e066-f89e-433d-a6d3-b7f746bd0c7c). Схемы алгоритмов, программ, данных и систем. Обозначения условные и правила выполнения.
+3. Bellman R. [On the Theory of Dynamic Programming](https://pubmed.ncbi.nlm.nih.gov/16589166/). Proceedings of the National Academy of Sciences, 1952, том 38, № 8, с. 716–719. Основа разбиения решения на этапы.
+4. Пиявский С. А. [Один алгоритм отыскания абсолютного экстремума функций](https://www.mathnet.ru/rus/zvmmf6654). Журнал вычислительной математики и математической физики, 1972, том 12, № 4, с. 888–896. Основа метода ломаных.
+5. [ГОСТ 19.701-90](https://protect.gost.ru/gost/details/0c85e066-f89e-433d-a6d3-b7f746bd0c7c). Схемы алгоритмов, программ, данных и систем. Обозначения условные и правила выполнения.
 
 **Проектирование и реализация**
 
-8. Object Management Group. [Business Process Model and Notation 2.0.2](https://www.omg.org/spec/BPMN/2.0.2/). Обозначения для процессов до и после внедрения.
-9. [The C4 model. Diagrams](https://c4model.com/diagrams). Представление контекста, контейнеров и компонентов системы.
-10. Object Management Group. [Unified Modeling Language 2.5.1](https://www.omg.org/spec/UML/2.5.1/). Обозначения для структурных и поведенческих диаграмм.
-11. Python Software Foundation. [Tkinter — Python interface to Tcl/Tk](https://docs.python.org/3.13/library/tkinter.html). Устройство графического интерфейса и обработка событий.
+6. Object Management Group. [Business Process Model and Notation 2.0.2](https://www.omg.org/spec/BPMN/2.0.2/). Обозначения для процессов до и после внедрения.
+7. [The C4 model. Diagrams](https://c4model.com/diagrams). Представление контекста, контейнеров и компонентов системы.
+8. Object Management Group. [Unified Modeling Language 2.5.1](https://www.omg.org/spec/UML/2.5.1/). Обозначения для структурных и поведенческих диаграмм.
+9. Python Software Foundation. [Tkinter — Python interface to Tcl/Tk](https://docs.python.org/3.13/library/tkinter.html). Устройство графического интерфейса и обработка событий.
 
